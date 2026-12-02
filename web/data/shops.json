@@ -62,7 +62,8 @@
     "contact": "https://www.tonysdonair.com/donairs",
     "menuDate": null,
     "checked": "2026-11-19",
-    "sourceNote": "The Robie Street menu lists weekly counter hours and three sizes of extra sauce. It gives no cup volumes."
+    "sourceNote": "The Robie Street menu lists weekly counter hours and three sizes of extra sauce. It gives no cup volumes.",
+    "community": "Halifax"
   },
   {
     "id": "kod-quinpool",
@@ -98,7 +99,8 @@
     "contact": "https://www.kingofdonair.ca/order-online-choose-a-location/",
     "menuDate": "2024-10-28",
     "checked": "2026-11-19",
-    "sourceNote": "Both Halifax branches link this PDF. Its creation date is shown below. The branch listing gives a phone number for counter hours."
+    "sourceNote": "Both Halifax branches link this PDF. Its creation date is shown below. The branch listing gives a phone number for counter hours.",
+    "community": "Halifax"
   },
   {
     "id": "zesty",
@@ -163,7 +165,8 @@
     "contact": "https://zestypizza.ca/",
     "menuDate": null,
     "checked": "2026-11-19",
-    "sourceNote": "Hours come from the day-by-day schedule on the homepage. The menu prints an ambiguous volume for the medium sauce."
+    "sourceNote": "Hours come from the day-by-day schedule on the homepage. The menu prints an ambiguous volume for the medium sauce.",
+    "community": "Halifax"
   },
   {
     "id": "metro",
@@ -228,7 +231,8 @@
     "contact": "https://metropizzahalifax.ca/contact-us",
     "menuDate": null,
     "checked": "2026-11-19",
-    "sourceNote": "Expand Hours on the contact page for the weekly schedule. The schedule gives a Sunday opening time and omits the closing time."
+    "sourceNote": "Expand Hours on the contact page for the weekly schedule. The schedule gives a Sunday opening time and omits the closing time.",
+    "community": "Halifax"
   },
   {
     "id": "kod-clayton",
@@ -264,6 +268,239 @@
     "contact": "https://www.kingofdonair.ca/order-online-choose-a-location/",
     "menuDate": "2024-10-28",
     "checked": "2026-11-19",
-    "sourceNote": "Both Halifax branches link this PDF. Its creation date is shown below. The branch listing gives a phone number for counter hours."
+    "sourceNote": "Both Halifax branches link this PDF. Its creation date is shown below. The branch listing gives a phone number for counter hours.",
+    "community": "Halifax"
+  },
+  {
+    "id": "pzza-howe",
+    "name": "PZZA.CO",
+    "area": "Joseph Howe Drive",
+    "address": "3450 Joseph Howe Drive",
+    "community": "Halifax",
+    "phone": "902-444-3939",
+    "prices": {
+      "entry": 799,
+      "medium": 999,
+      "large": 1199
+    },
+    "entryLabel": "Regular",
+    "sauces": [
+      {
+        "label": "2 oz",
+        "oz": 2,
+        "cents": 129
+      },
+      {
+        "label": "3.25 oz",
+        "oz": 3.25,
+        "cents": 199
+      },
+      {
+        "label": "8.45 oz bottle",
+        "oz": 8.45,
+        "cents": 499
+      }
+    ],
+    "week": null,
+    "menu": "https://pzzaco.ca/donairs/",
+    "contact": "https://pzzaco.ca/contact-us/",
+    "menuDate": null,
+    "checked": "2026-12-02",
+    "sourceNote": "PZZA.CO publishes one menu for these locations. Its contact page gives one set of hours without identifying the branch. Confirm the pickup price and hours with this counter."
+  },
+  {
+    "id": "pzza-portland",
+    "name": "PZZA.CO",
+    "area": "Portland Street",
+    "address": "384 Portland Street",
+    "community": "Dartmouth",
+    "phone": "902-405-1313",
+    "prices": {
+      "entry": 799,
+      "medium": 999,
+      "large": 1199
+    },
+    "entryLabel": "Regular",
+    "sauces": [
+      {
+        "label": "2 oz",
+        "oz": 2,
+        "cents": 129
+      },
+      {
+        "label": "3.25 oz",
+        "oz": 3.25,
+        "cents": 199
+      },
+      {
+        "label": "8.45 oz bottle",
+        "oz": 8.45,
+        "cents": 499
+      }
+    ],
+    "week": null,
+    "menu": "https://pzzaco.ca/donairs/",
+    "contact": "https://pzzaco.ca/contact-us/",
+    "menuDate": null,
+    "checked": "2026-12-02",
+    "sourceNote": "PZZA.CO publishes one menu for these locations. Its contact page gives one set of hours without identifying the branch. Confirm the pickup price and hours with this counter."
+  },
+  {
+    "id": "pzza-hogan",
+    "name": "PZZA.CO",
+    "area": "Hogan Court",
+    "address": "80 Hogan Court",
+    "community": "Bedford",
+    "phone": "902-405-0019",
+    "prices": {
+      "entry": 799,
+      "medium": 999,
+      "large": 1199
+    },
+    "entryLabel": "Regular",
+    "sauces": [
+      {
+        "label": "2 oz",
+        "oz": 2,
+        "cents": 129
+      },
+      {
+        "label": "3.25 oz",
+        "oz": 3.25,
+        "cents": 199
+      },
+      {
+        "label": "8.45 oz bottle",
+        "oz": 8.45,
+        "cents": 499
+      }
+    ],
+    "week": null,
+    "menu": "https://pzzaco.ca/donairs/",
+    "contact": "https://pzzaco.ca/contact-us/",
+    "menuDate": null,
+    "checked": "2026-12-02",
+    "sourceNote": "PZZA.CO publishes one menu for these locations. Its contact page gives one set of hours without identifying the branch. Confirm the pickup price and hours with this counter."
+  },
+  {
+    "id": "pzza-damascus",
+    "name": "PZZA.CO",
+    "area": "Damascus Road",
+    "address": "59 Damascus Road",
+    "community": "Bedford",
+    "phone": "902-444-8888",
+    "prices": {
+      "entry": 799,
+      "medium": 999,
+      "large": 1199
+    },
+    "entryLabel": "Regular",
+    "sauces": [
+      {
+        "label": "2 oz",
+        "oz": 2,
+        "cents": 129
+      },
+      {
+        "label": "3.25 oz",
+        "oz": 3.25,
+        "cents": 199
+      },
+      {
+        "label": "8.45 oz bottle",
+        "oz": 8.45,
+        "cents": 499
+      }
+    ],
+    "week": null,
+    "menu": "https://pzzaco.ca/donairs/",
+    "contact": "https://pzzaco.ca/contact-us/",
+    "menuDate": null,
+    "checked": "2026-12-02",
+    "sourceNote": "PZZA.CO publishes one menu for these locations. Its contact page gives one set of hours without identifying the branch. Confirm the pickup price and hours with this counter. For Damascus Road, press 4."
+  },
+  {
+    "id": "pzza-sackville",
+    "name": "PZZA.CO",
+    "area": "Sackville Drive",
+    "address": "858 Sackville Drive, Unit 2",
+    "community": "Lower Sackville",
+    "phone": "902-252-8888",
+    "prices": {
+      "entry": 799,
+      "medium": 999,
+      "large": 1199
+    },
+    "entryLabel": "Regular",
+    "sauces": [
+      {
+        "label": "2 oz",
+        "oz": 2,
+        "cents": 129
+      },
+      {
+        "label": "3.25 oz",
+        "oz": 3.25,
+        "cents": 199
+      },
+      {
+        "label": "8.45 oz bottle",
+        "oz": 8.45,
+        "cents": 499
+      }
+    ],
+    "week": null,
+    "menu": "https://pzzaco.ca/donairs/",
+    "contact": "https://pzzaco.ca/contact-us/",
+    "menuDate": null,
+    "checked": "2026-12-02",
+    "sourceNote": "PZZA.CO publishes one menu for these locations. Its contact page gives one set of hours without identifying the branch. Confirm the pickup price and hours with this counter."
+  },
+  {
+    "id": "burnside",
+    "name": "Burnside Pizzeria",
+    "area": "Burnside",
+    "address": "109 Ilsley Avenue, Suite 12A",
+    "community": "Dartmouth",
+    "phone": "902-468-9338",
+    "prices": {
+      "entry": 999,
+      "medium": 1299,
+      "large": 1499
+    },
+    "entryLabel": "Small",
+    "sauces": [],
+    "week": [
+      null,
+      [
+        540,
+        1170
+      ],
+      [
+        540,
+        1170
+      ],
+      [
+        540,
+        1170
+      ],
+      [
+        540,
+        1170
+      ],
+      [
+        540,
+        1170
+      ],
+      [
+        660,
+        900
+      ]
+    ],
+    "menu": "https://burnsidepizza.ca/menu/",
+    "contact": "https://burnsidepizza.ca/contact-us/",
+    "menuDate": null,
+    "checked": "2026-12-02",
+    "sourceNote": "Pickup hours follow the contact page. The menu lists small, medium and large donairs and gives no separate price for a cup of donair sauce."
   }
 ]

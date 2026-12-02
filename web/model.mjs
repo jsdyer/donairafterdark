@@ -28,6 +28,7 @@ export function clock(minutes) {
   return (hour%12||12)+(min?':'+String(min).padStart(2,'0'):'')+' '+(hour<12?'a.m.':'p.m.');
 }
 export function windowText(window) {
+  if (!window) return 'Closed';
   const [start,end] = window;
   return end===null ? clock(start)+' · closing time unlisted' : clock(start)+' – '+clock(end);
 }
@@ -40,12 +41,16 @@ export function schedule(shop,date,time) {
   const prev = (weekday+6)%7;
   const today = shop.week[weekday];
   const yesterday = shop.week[prev];
-  if (at >= today[0] && today[1]===null) return {state:'unknown',detail:days[weekday]+' closing time unlisted.'};
-  if (at >= today[0] && at < today[1]) return {state:'open',detail:days[weekday]+' hours · until '+clock(today[1])+'.'};
-  if (yesterday[1]!==null && at+1440<yesterday[1]) return {state:'open',detail:days[prev]+' hours · until '+clock(yesterday[1])+'.'};
-  if (yesterday[1]===null && at<today[0]) return {state:'unknown',detail:days[prev]+' closing time unlisted.'};
-  const upcoming = at < today[0] ? weekday : (weekday+1)%7;
-  return {state:'closed',detail:'Opens '+days[upcoming]+' at '+clock(shop.week[upcoming][0])+'.'};
+  if (today && at >= today[0] && today[1]===null) return {state:'unknown',detail:days[weekday]+' closing time unlisted.'};
+  if (today && at >= today[0] && at < today[1]) return {state:'open',detail:days[weekday]+' hours · until '+clock(today[1])+'.'};
+  if (yesterday && yesterday[1]!==null && at+1440<yesterday[1]) return {state:'open',detail:days[prev]+' hours · until '+clock(yesterday[1])+'.'};
+  if (yesterday && yesterday[1]===null && (!today || at<today[0])) return {state:'unknown',detail:days[prev]+' closing time unlisted.'};
+  for (let offset=0;offset<=7;offset++) {
+    const upcoming=(weekday+offset)%7;
+    const shift=shop.week[upcoming];
+    if (shift && (offset || at<shift[0])) return {state:'closed',detail:'Opens '+days[upcoming]+' at '+clock(shift[0])+'.'};
+  }
+  return {state:'closed',detail:'No weekly pickup hours listed.'};
 }
 export function validBasket(b) {
   return !!b && ['entry','medium','large'].includes(b.size) && ['smallest','4oz','next'].includes(b.sauce) &&

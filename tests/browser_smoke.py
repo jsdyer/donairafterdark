@@ -32,8 +32,8 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.locator("#late").click()
                 page.wait_for_selector("article.card")
-                assert "2 of 5" in page.locator("#summary").inner_text()
-                assert page.locator("article.card").count() == 5
+                assert "2 of 11" in page.locator("#summary").inner_text()
+                assert page.locator("article.card").count() == 11
                 assert "$20.60" in page.locator("article.card").first.inner_text()
                 page.locator("article.card").first.locator("summary").click()
                 assert "Friday" in page.locator("details[open]").inner_text()
@@ -50,6 +50,22 @@ def main():
                 page.reload()
                 assert page.locator("#cups").input_value()=="0"
                 assert page.locator("#tax").is_checked()
+                page.locator("#solo").click()
+                page.locator("#community").select_option("Dartmouth")
+                page.locator("#size").select_option("medium")
+                page.locator("#budget").fill("15")
+                assert page.locator("article.card").count() == 2
+                assert "$14.81" in page.locator("#rows").inner_text()
+                shared = page.locator("#share").get_attribute("href")
+                page.goto(shared)
+                assert page.locator("#community").input_value() == "Dartmouth"
+                assert page.locator("#budget").input_value() == "15"
+                page.locator("#budget").fill("11")
+                assert "0 priced orders" in page.locator("#summary").inner_text()
+                page.locator("#pair").click()
+                assert "1 with unlisted sauce prices" in page.locator("#summary").inner_text()
+                page.locator("#budget").fill("")
+                page.locator("#community").select_option("")
                 page.locator("#date").fill("2027-03-14")
                 page.locator("#time").fill("02:30")
                 assert "spring clock change" in page.locator("#summary").inner_text()

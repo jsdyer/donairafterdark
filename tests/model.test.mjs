@@ -5,13 +5,13 @@ import {schedule,starter,quote,validBasket,localNow,nextSaturday} from '../web/m
 const shops=JSON.parse(readFileSync(new URL('../web/data/shops.json',import.meta.url)));
 const shop=id=>shops.find(s=>s.id===id);
 test('the published baseline basket includes actual sauce portions',()=>{
-  assert.deepEqual(shops.map(s=>quote(s,starter).total),[2060,1908,2275,2185,1908]);
+  assert.deepEqual(shops.slice(0,5).map(s=>quote(s,starter).total),[2060,1908,2275,2185,1908]);
   assert.equal(quote(shop('tonys'),starter).sauce.oz,null);
   assert.equal(quote(shop('zesty'),starter).sauce.oz,4);
   assert.equal(quote(shop('kod-quinpool'),starter).sauce.oz,2);
 });
 test('Friday overnight windows, midnight closing and unknown counter hours',()=>{
-  const states=shops.map(s=>schedule(s,'2026-11-21','00:45').state);
+  const states=shops.slice(0,5).map(s=>schedule(s,'2026-11-21','00:45').state);
   assert.deepEqual(states,['open','unknown','closed','open','unknown']);
   assert.match(schedule(shop('tonys'),'2026-11-21','00:45').detail,/Friday/);
   assert.equal(schedule(shop('tonys'),'2026-11-21','04:00').state,'closed');
@@ -45,4 +45,12 @@ test('catalogue earliest review and branch count match the public data',()=>{
   assert.equal(status.count,shops.length);
   assert.equal(status.verified,shops.map(s=>s.checked).sort()[0]);
   for(const s of shops) assert.ok(s.week===null || s.week.length===7);
+});
+
+test('shared menu, unpriced extras and explicit closed days',()=>{
+  assert.equal(quote(shop('pzza-sackville'),starter).total,1727);
+  assert.equal(quote(shop('burnside'),starter).total,null);
+  assert.equal(quote(shop('burnside'),{...starter,size:'medium',qty:1,cups:0,tax:true}).total,1481);
+  assert.equal(schedule(shop('burnside'),'2026-11-22','12:00').state,'closed');
+  assert.match(schedule(shop('burnside'),'2026-11-21','15:01').detail,/Monday/);
 });

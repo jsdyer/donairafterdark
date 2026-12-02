@@ -19,6 +19,8 @@ SOURCES = {
     'zesty-hours': BY_ID['zesty']['contact'], 'kod-menu': BY_ID['kod-quinpool']['menu'],
     'kod-location': BY_ID['kod-quinpool']['contact'], 'metro-menu': BY_ID['metro']['menu'],
     'metro-hours': BY_ID['metro']['contact'],
+    'pzza-menu': BY_ID['pzza-howe']['menu'], 'pzza-locations': BY_ID['pzza-howe']['contact'],
+    'burnside-menu': BY_ID['burnside']['menu'], 'burnside-hours': BY_ID['burnside']['contact'],
 }
 
 
@@ -86,6 +88,14 @@ def fingerprint(key):
         material = section(text, 'choose a location', '©') + ' ' + ' '.join(x for x in page.links if '.pdf' in x.lower())
         if '.pdf' not in material:
             raise ValueError('branch menu link missing')
+    elif key == 'pzza-menu':
+        material = section(text, 'traditional donairs regular', 'garlic sauce bottle')
+    elif key == 'pzza-locations':
+        material = section(text, 'our address', 'franchise / employment')
+    elif key == 'burnside-menu':
+        material = section(text, 'small donair', 'lebanese')
+    elif key == 'burnside-hours':
+        material = section(text, 'get in touch phone', 'we’d love')
     elif key == 'zesty-hours':
         material = section(text, 'monday', 'pizza & more for')
     elif key == 'zesty-menu':
@@ -119,7 +129,7 @@ def main():
         return 1
     if args.accept_reviewed:
         BASELINE.write_text(json.dumps(actual, sort_keys=True, indent=2) + '\n')
-    print('All seven source checks succeeded.')
+    print(f'All {len(SOURCES)} source checks succeeded.')
     return 0
 
 

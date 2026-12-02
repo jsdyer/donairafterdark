@@ -3,14 +3,14 @@
 [Compare Halifax pickup options](https://coolcode.ca/donairafterdark/) · [CoolCode](https://coolcode.ca/)
 
 <!-- coolcode:guide -->
-Try Saturday at 12:45 a.m. to see Friday’s hours carry past midnight at Tony’s and Metro Pizza. Compare two entry-size donairs with the smallest extra sauce, or request exactly 4 oz to see which menus publish that portion. Save your usual basket on this device.
+Try Saturday at 12:45 a.m. to see Friday’s hours carry past midnight at Tony’s and Metro Pizza. Compare two entry-size donairs with the smallest extra sauce, or request exactly 4 oz to see which menus publish that portion. Choose a community and an order budget, or use the $15 guide to see the largest listed size you can buy with tax. Share a link to the order or save your usual on this device.
 <!-- /coolcode:guide -->
 
 The offline build publishes a source-linked menu comparison in the initial HTML from the same reviewed prices as the planner. Each row carries its own review date.
 
 ## Ordering
 
-Compare five pickup addresses across four businesses by Halifax date and time. The default basket of two entry-size plain donairs and one smallest extra sauce costs $19.08 at each King of Donair branch, $20.60 at Tony’s, $21.85 at Metro and $22.75 at Zesty before tax. King of Donair sells a 2 oz portion and Zesty sells 4 oz. Both Tony’s and Metro name their small cups without specifying a volume. Each branch links its published menu, source for weekly hours, telephone number and map.
+Compare eleven pickup addresses across six businesses in Halifax, Dartmouth, Bedford and Lower Sackville by Halifax date and time. The default basket of two entry-size plain donairs and one smallest extra sauce costs $17.27 on the shared PZZA.CO menu, $19.08 at each King of Donair branch, $20.60 at Tony’s, $21.85 at Metro and $22.75 at Zesty before tax. King of Donair sells a 2 oz portion and Zesty sells 4 oz. Burnside Pizzeria has no verified price for a separate sauce cup. Both Tony’s and Metro name their small cups without specifying a volume. Each branch links its published menu, source for weekly hours, telephone number and map.
 
 Choose entry, medium or large donairs and up to twelve extra sauces. “Next size up” picks the shop’s second listed sauce portion. An exact 4 oz order is unpriced wherever a matching portion cannot be verified. Prices use integer Canadian cents. Nova Scotia’s 14% HST estimate rounds once on the basket subtotal. The planner supports dates from April 1, 2025, when that rate took effect. It applies the published snapshot and weekly hours to the date selected. It does not reconstruct earlier menus, predict future prices or account for holiday changes. [CRA rate table](https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate.html)
 
@@ -22,6 +22,11 @@ Opening times are inclusive and closing times exclusive. After midnight the app 
 - [Tony’s menu and weekly hours](https://www.tonysdonair.com/donairs) for 2390 Robie Street.
 - [Zesty donair menu](https://zestypizza.ca/menu/donairs) and [weekly hours](https://zestypizza.ca/) for 477 Herring Cove Road. The source’s medium cup has an ambiguous printed volume.
 - [Metro Pizza menu](https://metropizzahalifax.ca/menu) and its [contact page with expandable hours](https://metropizzahalifax.ca/contact-us) for 6021 Lady Hammond Road.
+
+- [PZZA.CO donair menu](https://pzzaco.ca/donairs/) and [branch directory](https://pzzaco.ca/contact-us/). Five local branches share the public menu. The contact page gives just one schedule for all five addresses, so the planner asks the reader to confirm hours with their branch.
+- [Burnside Pizzeria donair menu](https://burnsidepizza.ca/menu/) and [counter contact and hours](https://burnsidepizza.ca/contact-us/) for Dartmouth.
+
+[See what $15 buys with tax](https://coolcode.ca/donairafterdark/donairs-under-15/). This guide builds directly from the same prices as the planner. Its links prefill the community, size and budget. The planner budget applies to the full basket and follows the tax checkbox. When sauce is unpriced, the budget summary counts that order separately.
 
 Undated HTML menus retain an unknown menu date. The separate branch review dates record the last manual check against posted sources. The catalogue probe reports the oldest branch review date and the branch count. Inputs stay in the browser. Saving a usual basket writes only the chosen quantities, sizes and tax preference to local storage. Source, call and map links open the corresponding external service.
 

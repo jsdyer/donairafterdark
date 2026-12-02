@@ -1,7 +1,7 @@
 {
   "id": "donairafterdark",
   "title": "Donair After Dark",
-  "description": "Price your usual donair order and see which Halifax counters list pickup hours for the time you choose.",
+  "description": "Compare Halifax-area donair pickup prices, sizes, extra sauce and hours. Find what fits your budget in Halifax, Dartmouth, Bedford and Lower Sackville.",
   "category": "places",
   "tags": [
     "Halifax",
@@ -9,7 +9,11 @@
     "donair",
     "food",
     "pickup",
-    "late night"
+    "late night",
+    "Dartmouth",
+    "Bedford",
+    "Lower Sackville",
+    "restaurant menus"
   ],
   "icon": "map-pin",
   "url": "/donairafterdark/",
@@ -18,7 +22,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Halifax shop menus supply counter prices, sauce sizes and weekly pickup hours.",
+    "detail": "Restaurant menus supply pickup prices and portions. Each branch shows its manual review date. A weekly check flags source changes.",
     "cadence": "Weekly",
     "probes": [
       {
