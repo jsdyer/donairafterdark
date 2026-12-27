@@ -4,28 +4,61 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      review:
+        type: boolean
+        default: false
+concurrency:
+  group: donairafterdark-publication
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
+    permissions:
+      contents: write
     outputs:
+      review_needed: ${{ steps.review.outputs.review_needed }}
+      source_failed: ${{ steps.review.outputs.source_failed }}
       publish: ${{ steps.identity.outputs.publish }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
-          persist-credentials: false
+          # A push queued behind the weekly check must include its latest status.
+          ref: ${{ github.ref == 'refs/heads/main' && 'main' || github.sha }}
+          persist-credentials: ${{ inputs.review == true && github.ref == 'refs/heads/main' }}
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
+      - name: Validate the restaurant and source lists
+        run: python3 scripts/review_menus.py --validate
+      - name: Check published menu sources
+        id: review
+        if: inputs.review == true && github.ref == 'refs/heads/main'
+        run: python3 scripts/review_menus.py
+      - name: Save menu check report
+        if: always() && steps.review.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: source-check-report
+          path: ${{ runner.temp }}/menu-review/
+          retention-days: 30
+          if-no-files-found: error
       - name: Test the application
         run: node --test tests/*.test.mjs
       - name: Test the builder
         run: python3 -m unittest discover -s tests -v
+      - name: Test Clam Counter and menu monitoring
+        working-directory: merged/clamcounter
+        run: |
+          node --test tests/*.test.mjs
+          python3 -m unittest discover -s tests -v
       - name: Build the static application
         run: python3 scripts/build.py
       - name: Check whether the tool has been initialized
@@ -43,18 +76,33 @@ jobs:
       - name: Install browser test dependencies
         run: |
           python3 -m pip install -r tests/browser-requirements.txt
-          python3 -m playwright install --with-deps chromium
+          echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
       - name: Check application in a browser
         run: python3 tests/browser_smoke.py
+      - name: Test Clam Counter in a browser
+        working-directory: merged/clamcounter
+        run: python3 tests/browser_smoke.py
+      - name: Save only the validated clam source status
+        if: steps.review.outcome == 'success'
+        run: |
+          git add -- merged/clamcounter/web/data/status.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Record menu source checks without changing reviewed prices' -- merged/clamcounter/web/data/status.json
+            git push origin HEAD:main
+          fi
       - name: Save browser screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: browser-checks
-          path: browser-checks/
+          path: |
+            browser-checks/
+            merged/clamcounter/browser-checks/
           retention-days: 7
       - name: Save reviewable site
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: browser-tool-preview
           path: dist/
@@ -82,3 +130,42 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v5
         id: publish
+  review-alert:
+    needs: build
+    if: always() && needs.build.outputs.review_needed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: source-check-report
+          path: review
+      - name: Open or update the review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title='Review Halifax menu sources'
+          body=$(find review -name menu-review.md -type f -print -quit)
+          test -s "$body"
+          echo >> "$body"
+          echo "Review run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> "$body"
+          issue=$(gh issue list --state open --search '"Review Halifax menu sources" in:title' --json number,title --jq '.[] | select(.title == "Review Halifax menu sources") | .number' | head -1)
+          if [ -n "$issue" ]; then
+            gh issue edit "$issue" --body-file "$body"
+          else
+            gh issue create --title "$title" --body-file "$body"
+          fi
+  report-source-errors:
+    needs: [build, deploy]
+    if: always() && needs.build.outputs.source_failed == 'true' && needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Report source failures after publishing their status
+        run: |
+          echo '::error::Review Halifax menu sources. Check the restaurant list in the run summary. Prices and manual review dates remain unchanged.'
+          exit 1

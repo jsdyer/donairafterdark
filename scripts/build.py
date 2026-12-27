@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 from urllib.parse import urlsplit
 
@@ -16,7 +18,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 def metadata(root=ROOT):
     tool = json.loads((root / "tool.json").read_text(encoding="utf-8"))
     required = {"id", "title", "description", "category", "tags", "icon", "url", "source", "hosting", "access", "data_info"}
-    if not isinstance(tool, dict) or set(tool) != required:
+    if not isinstance(tool, dict) or not required <= set(tool) <= required | {"use_cases"}:
         raise ValueError("tool.json has missing or unknown fields")
     for key in required - {"tags", "data_info"}:
         if not isinstance(tool[key], str) or not tool[key].strip():
@@ -57,6 +59,20 @@ def add_tool_navigation(site):
             path.write_text(updated, encoding="utf-8")
 
 
+def build_clams(stage):
+    """Run the nested builder without importing its similarly named modules."""
+    source = ROOT / 'merged/clamcounter'
+    subprocess.run([sys.executable, 'scripts/build.py'], check=True, cwd=source)
+    target = stage / 'clamcounter'
+    shutil.copytree(source / 'dist', target, ignore=shutil.ignore_patterns('.nojekyll'))
+    page = target / 'index.html'
+    text = page.read_text(encoding='utf-8')
+    text = text.replace('https://coolcode.ca/clamcounter/', 'https://coolcode.ca/donairafterdark/clamcounter/')
+    text = text.replace('https://github.com/jsdyer/clamcounter', 'https://github.com/jsdyer/donairafterdark/tree/main/merged/clamcounter')
+    text = text.replace('/report/?tool=clamcounter', '/report/?tool=donairafterdark')
+    page.write_text(text, encoding='utf-8')
+
+
 def build(root=ROOT):
     tool = metadata(root)
     output = root / "dist"
@@ -80,6 +96,8 @@ def build(root=ROOT):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")
         budget_guide(stage)
+        if root == ROOT:
+            build_clams(stage)
         (stage / ".nojekyll").touch()
         add_tool_navigation(stage)
         if output.exists():

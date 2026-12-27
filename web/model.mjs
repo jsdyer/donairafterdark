@@ -1,17 +1,8 @@
-export const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+import {days, localNow, validDay, orderTotals} from './pickup.mjs';
+export {days, localNow, validDay};
 export const starter = {size:'entry', qty:2, sauce:'smallest', cups:1, tax:false};
 export const money = cents => new Intl.NumberFormat('en-CA', {style:'currency',currency:'CAD'}).format(cents / 100);
 
-export function localNow(now = new Date()) {
-  const options = {timeZone:'America/Halifax', year:'numeric', month:'2-digit', day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'};
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA',options).formatToParts(now).map(p=>[p.type,p.value]));
-  return {date:parts.year+'-'+parts.month+'-'+parts.day,time:parts.hour+':'+parts.minute};
-}
-export function validDay(date) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
-  const instant = new Date(date+'T12:00:00Z');
-  return !Number.isNaN(+instant) && instant.toISOString().slice(0,10)===date;
-}
 export function nextSaturday(now = new Date()) {
   const local = localNow(now);
   const day = new Date(local.date+'T12:00:00Z');
@@ -63,6 +54,5 @@ export function quote(shop,basket) {
   const wraps = shop.prices[basket.size]*basket.qty;
   if (basket.cups && !sauce) return {wraps,sauce:null,subtotal:null,hst:null,total:null};
   const subtotal = wraps+(basket.cups ? sauce.cents*basket.cups : 0);
-  const hst = Math.round(subtotal*14/100);
-  return {sauce,wraps,subtotal,hst,total:subtotal+(basket.tax ? hst:0)};
+  return {sauce,wraps,...orderTotals(subtotal,basket.tax)};
 }

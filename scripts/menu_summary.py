@@ -23,7 +23,7 @@ def menu_summary(stage):
 <div class="menu-scroll"><table><caption>Published pickup menu observations</caption><thead><tr>
 <th scope="col">Branch and menu</th><th scope="col">One donair</th><th scope="col">Two with extra sauce</th>
 <th scope="col">Menu checked</th></tr></thead><tbody>""" + "".join(rows) + """</tbody></table></div>
-<p><a href="./donairs-under-15/">Which Halifax-area donairs fit $15 with tax?</a> · <a href="#planner">Change the order or pickup time</a> · <a href="/clamcounter/">Compare Halifax clams and chips menus</a>
+<p><a href="./donairs-under-15/">Which Halifax-area donairs fit $15 with tax?</a> · <a href="#planner">Change the order or pickup time</a> · <a href="./clamcounter/">Compare Halifax clams and chips menus</a>
  · <a href="/inspectiontrail/">Find a Nova Scotia restaurant inspection</a></p></section>"""
 
 

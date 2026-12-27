@@ -1,4 +1,5 @@
-import {days,starter,money,localNow,nextSaturday,schedule,quote,validBasket,windowText,validDay} from './model.mjs';
+import {realHalifaxTime, pickupTime, pickupLink} from './pickup.mjs';
+import {days,starter,money,localNow,nextSaturday,schedule,quote,validBasket,windowText} from './model.mjs?v=2';
 const el = id => document.getElementById(id);
 const create = (tag,text,cls) => {
   const node = document.createElement(tag);
@@ -28,7 +29,7 @@ function basket() {
   return {size:el('size').value,qty:Number(el('qty').value),sauce:el('sauce').value,cups:Number(el('cups').value),tax:el('tax').checked};
 }
 function setTime(when) {el('date').value=when.date;el('time').value=when.time;}
-setTime(localNow());
+setTime(pickupTime(location.hash) || localNow());
 setBasket(usual||starter);
 if (usual) el('saved').textContent='Your saved order is loaded.';
 let shops=[];
@@ -55,15 +56,6 @@ function updateLink(b,date,time) {
 }
 const sauceMissing = b => b.sauce==='4oz'?'4 oz unlisted':b.sauce==='next'?'Second portion unlisted':'Extra sauce unpriced';
 const dateLabel = (s,opts={year:'numeric',month:'short',day:'numeric'}) => new Intl.DateTimeFormat('en-CA',{...opts,timeZone:'UTC'}).format(new Date(s+'T12:00:00Z'));
-function realHalifaxTime(date,time) {
-  if (!validDay(date) || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) return false;
-  // Halifax alternates between Atlantic standard and daylight offsets.
-  return [3,4].some(hours=>{
-    const instant = new Date(Date.parse(date+'T'+time+':00Z')+hours*3600000);
-    const actual=localNow(instant);
-    return actual.date===date && actual.time===time;
-  });
-}
 function evidence(shop,price,b) {
   const details=create('details');
   details.dataset.id=shop.id;
@@ -115,6 +107,7 @@ function card(row,b) {
 }
 function render() {
   const time=el('time').value,date=el('date').value,b=basket(),filter=el('filter').value;
+  pickupLink(el('clams-at-time'),'./clamcounter/',date,time);
   const expanded=new Set([...document.querySelectorAll('details[open]')].map(n=>n.dataset.id));
   const list=el('rows');list.replaceChildren();
   el('restore').hidden=!usual || JSON.stringify(usual)===JSON.stringify(b);

@@ -3,10 +3,18 @@
 [Compare Halifax pickup options](https://coolcode.ca/donairafterdark/) · [CoolCode](https://coolcode.ca/)
 
 <!-- coolcode:guide -->
-Try Saturday at 12:45 a.m. to see Friday’s hours carry past midnight at Tony’s and Metro Pizza. Compare two entry-size donairs with the smallest extra sauce, or request exactly 4 oz to see which menus publish that portion. Choose a community and an order budget, or use the $15 guide to see the largest listed size you can buy with tax. Share a link to the order or save your usual on this device.
+Try Saturday at 12:45 a.m. to see Friday’s hours carry past midnight at Tony’s and Metro Pizza. Compare two entry-size donairs with the smallest extra sauce, or request exactly 4 oz to see which menus publish that portion. Choose a community and an order budget, or use the $15 guide to see the largest listed size you can buy with tax. Save your usual on this device. Switch to Clam Counter with the same pickup time to compare clams and chips. Two Tasty Pizza orders at the recorded price come to $34.09 with estimated tax. Check the portions, call for market prices and save your clam comparison separately.
 <!-- /coolcode:guide -->
 
 The offline build publishes a source-linked menu comparison in the initial HTML from the same reviewed prices as the planner. Each row carries its own review date.
+
+## Clams and chips
+
+[Clam Counter](https://coolcode.ca/donairafterdark/clamcounter/) covers 11 dishes at nine restaurants. Compare stated portions and sides, narrow the list by clam type and add a current counter quote. A market price stays unknown. [See the menus, review dates and instructions](merged/clamcounter/README.md).
+
+Both pages use the same Halifax clock and cents-based subtotal and tax calculation in `web/pickup.mjs`. Use the time link beside the pickup controls to carry just the date and time in the URL fragment. Each dish keeps its own portions and preferences. The usual donair order, clam favourites and saved comparisons retain their original browser storage keys. Imported comparisons keep their recorded prices and dates.
+
+The source under `merged/clamcounter/` was imported from [Clam Counter at 0d778b9](https://github.com/jsdyer/clamcounter/tree/0d778b90ff0f98e6d9578cf3c4a0124ba358b631). Both pages now build and publish together.
 
 ## Ordering
 
@@ -30,14 +38,17 @@ Opening times are inclusive and closing times exclusive. After midnight the app 
 
 Undated HTML menus retain an unknown menu date. The separate branch review dates record the last manual check against posted sources. The catalogue probe reports the oldest branch review date and the branch count. Inputs stay in the browser. Saving a usual basket writes only the chosen quantities, sizes and tax preference to local storage. Source, call and map links open the corresponding external service.
 
-## Maintaining the snapshot
+## Reviewing both menus
 
-Weekly GitHub Actions checks compare published menu sections, the branch PDF links and file digest, and the contact-page hours widget against reviewed fingerprints. A changed source or parsing failure opens or updates the review issue. The check never republishes prices or advances review dates. The last reviewed site stays available throughout.
+[Review shop menu changes](.github/workflows/watch.yml) runs on Mondays at 15:37 UTC and supports manual dispatch. It compares the posted menu sections, PDFs, images and hours with reviewed fingerprints. Look in the run summary and the **Review Halifax menu sources** issue for the affected restaurants. A changed menu or read failure requires human review. The weekly run can update only Clam Counter’s source check status. It never changes prices, portions, fingerprints or manual review dates.
 
-1. Inspect each changed source. Confirm that the branch, dish and stated portions still match. Review all locations if accepting new fingerprints for the whole set.
-2. Update affected branch entries in `web/data/shops.json`. Keep the original menu date separate from the day you examined the source. Update `web/data/status.json` with the oldest checked date and the number of branches.
-3. Run `python3 scripts/watch.py --accept-reviewed` to accept source fingerprints after examining the sources. Review and commit the diff, then close the review issue. Run `python3 scripts/watch.py` for a read-only comparison.
-4. Run `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`, and `python3 scripts/build.py`. To test the browser, install `tests/browser-requirements.txt` and Playwright Chromium, then run `python3 tests/browser_smoke.py`. An existing Chromium executable can be set with `CHROMIUM_PATH`. Main builds publish to GitHub Pages.
+A failed clam resource keeps the previous complete check time and shows an error alongside the reviewed menu. A malformed report, failed build or failing test stops publication. A failed fetch on either menu or a changed donair fingerprint flags the workflow after the validated status has deployed. A changed clam source also appears beside the affected restaurant. The standalone [Pages workflow](.github/workflows/pages.yml) publishes both saved menus offline on pushes to main or manual dispatch.
+
+1. Inspect the listed restaurant sources. Check every branch sharing the changed menu, plus dish, channel, portions, hours and any stated menu date.
+2. For donairs, edit the affected records in `web/data/shops.json`. In `web/data/status.json`, record the oldest branch check and total number of branches. Accept only the source you reviewed, for example `python3 scripts/watch.py --source zesty-menu --accept-reviewed`.
+3. For clams, edit `merged/clamcounter/web/data/catalogue.json`. Follow the [restaurant review instructions](merged/clamcounter/README.md#source-change-monitoring) to accept the changed evidence for that restaurant with the actual review date.
+4. From the repository root run `python3 scripts/review_menus.py --validate` for offline coverage checks. Running it without options contacts both sets of sources and writes the clam status locally. Inspect that diff before committing. Omit the source selector on an acceptance command only after reviewing the entire set.
+5. In both the root and `merged/clamcounter/`, run `node --test tests/*.test.mjs` and `python3 -m unittest discover -s tests -v`. Run `python3 scripts/build.py` at the root to build both pages. Install `tests/browser-requirements.txt` and Playwright Chromium, then run `python3 tests/browser_smoke.py` in each directory. Set `CHROMIUM_PATH` to use an existing Chromium executable. After deployment, recheck the sources and close the issue when all outstanding items are resolved.
 
 The app builds offline. The cropped menu photograph by Paulo O is distributed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). [Original photograph](https://commons.wikimedia.org/wiki/File:Donair_(47003391564).jpg). Archivo Black is distributed under the SIL Open Font License included in `web/assets/archivo-license.txt`.
 

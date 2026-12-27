@@ -1,7 +1,7 @@
 {
   "id": "donairafterdark",
   "title": "Donair After Dark",
-  "description": "Compare Halifax-area donair pickup prices, sizes, extra sauce and hours. Find what fits your budget in Halifax, Dartmouth, Bedford and Lower Sackville.",
+  "description": "Compare Halifax-area pickup prices, portions and hours for donairs or clam dishes. Estimate an order with optional tax and save it on your device.",
   "category": "places",
   "tags": [
     "Halifax",
@@ -13,7 +13,12 @@
     "Dartmouth",
     "Bedford",
     "Lower Sackville",
-    "restaurant menus"
+    "restaurant menus",
+    "Clam Counter",
+    "clams",
+    "seafood",
+    "menus",
+    "food prices"
   ],
   "icon": "map-pin",
   "url": "/donairafterdark/",
@@ -22,7 +27,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Restaurant menus supply pickup prices and portions. Each branch shows its manual review date. A weekly check flags source changes.",
+    "detail": "Manually reviewed branch menus, prices and portions. Weekly checks flag changes for review. A successful source check does not verify a price.",
     "cadence": "Weekly",
     "probes": [
       {
@@ -37,7 +42,31 @@
           ],
           "unit": "branches"
         }
+      },
+      {
+        "label": "Clam menu sources checked",
+        "url": "https://coolcode.ca/donairafterdark/clamcounter/data/status.json",
+        "path": [
+          "checked_at"
+        ],
+        "count_at": {
+          "path": [
+            "source_count"
+          ],
+          "unit": "restaurants"
+        },
+        "precision": "minute"
       }
     ]
-  }
+  },
+  "use_cases": [
+    {
+      "title": "Compare Halifax clams and chips pickup orders",
+      "path": "clamcounter/"
+    },
+    {
+      "title": "Which Halifax-area donairs fit $15 with tax?",
+      "path": "donairs-under-15/"
+    }
+  ]
 }

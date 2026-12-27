@@ -109,27 +109,36 @@ def fingerprint(key):
     return sha256(material.encode()).hexdigest()
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--accept-reviewed', action='store_true', help='accept all current source fingerprints after the manual review')
-    args = parser.parse_args()
-    reference = {} if args.accept_reviewed else json.loads(BASELINE.read_text())
-    failures, actual = [], {}
+def observations(keys, inspect=fingerprint):
+    """Read sources without accepting them. Keep external response text out of the queue."""
+    failures, actual = {}, {}
     with ThreadPoolExecutor(max_workers=4) as pool:
-        jobs = {k: pool.submit(fingerprint, k) for k in SOURCES}
+        jobs = {key: pool.submit(inspect, key) for key in keys}
         for key, job in jobs.items():
             try:
                 actual[key] = job.result()
-                if not args.accept_reviewed and actual[key] != reference.get(key):
-                    failures.append(f'- {key} changed. Review {SOURCES[key]}')
             except Exception as exc:
-                failures.append(f'- {key} check failed ({exc}). Review {SOURCES[key]}')
+                failures[key] = type(exc).__name__
+    return actual, failures
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--accept-reviewed', action='store_true', help='accept all current source fingerprints after the manual review')
+    parser.add_argument('--source', choices=sorted(SOURCES), help='check or accept only this source')
+    args = parser.parse_args()
+    reference = json.loads(BASELINE.read_text())
+    actual, errors = observations([args.source] if args.source else SOURCES)
+    failures = [f'- {key} check failed ({error}). Review {SOURCES[key]}' for key, error in errors.items()]
+    if not args.accept_reviewed:
+        failures.extend(f'- {key} changed. Review {SOURCES[key]}' for key, digest in actual.items()
+                        if reference.get(key) != digest)
     if failures:
         print('\n'.join(failures))
         return 1
     if args.accept_reviewed:
-        BASELINE.write_text(json.dumps(actual, sort_keys=True, indent=2) + '\n')
-    print(f'All {len(SOURCES)} source checks succeeded.')
+        BASELINE.write_text(json.dumps({**reference, **actual} if args.source else actual, sort_keys=True, indent=2) + '\n')
+    print(f'All {len(actual)} source checks succeeded.')
     return 0
 
 
